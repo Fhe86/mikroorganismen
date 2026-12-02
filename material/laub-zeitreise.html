@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laub-Zeitreise</title><meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../icons/v1/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../icons/v1/apple-touch-icon.png">
+<style>
+:root{--ink:#1d2b24;--gruen:#58b36f;--dunkel:#2f8a4a;--mint:#DDF2E4;--creme:#FCEFD0;--muted:#5b6c63;--bg:#F3F7F1;--rot:#D2412C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Verdana,Arial,Helvetica,sans-serif;font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 50px}
+.chip{display:inline-block;font-size:12px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:3px 14px;background:#fff}
+h1{font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-size:clamp(28px,5.4vw,48px);line-height:1.05;margin:10px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--muted);margin:0 0 14px;max-width:760px}
+.auftrag{display:flex;gap:14px;align-items:flex-start;background:var(--mint);border:2px solid var(--ink);border-radius:16px;padding:12px 16px;margin:0 0 16px;font-size:16px}
+.auftrag ol{margin:0;padding-left:20px}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}
+.viewer{background:#fff;border:2px solid var(--ink);border-radius:20px;overflow:hidden}
+.foto{position:relative;aspect-ratio:3/2;background:#2b241d;cursor:crosshair;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.foto img.on{opacity:1}
+.zeitlabel{position:absolute;left:12px;top:12px;background:rgba(29,43,36,.86);color:#fff;border-radius:12px;padding:6px 14px;font-weight:bold;font-size:18px;pointer-events:none}
+.zeitlabel small{display:block;font-weight:normal;font-size:13px;color:#cfe0d5}
+.lupenhint{position:absolute;right:12px;top:12px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:bold;pointer-events:none}
+.ring{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border:5px solid #fff;border-radius:50%;box-shadow:0 0 0 3px var(--ink);pointer-events:none;animation:ring .6s ease-out forwards}
+.ring.miss{border-color:#ffd9d2}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.15);opacity:.0}}
+.puls{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:4px dashed #fff;pointer-events:none;animation:puls 1.4s ease-in-out infinite}
+@keyframes puls{50%{transform:scale(1.2);opacity:.5}}
+.toast{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);max-width:92%;background:rgba(255,255,255,.96);border:2px solid var(--ink);border-radius:14px;padding:8px 14px;font-size:15px;text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}
+.toast.on{opacity:1}
+.zeit{padding:12px 14px 14px;border-top:2px solid var(--ink)}
+.stufen{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.stufe{font:inherit;font-size:13px;font-weight:bold;cursor:pointer;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:8px 4px;min-height:52px;line-height:1.2;position:relative}
+.stufe.on{background:var(--ink);color:#fff}
+.stufe.ok::after{content:"";position:absolute;right:4px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--gruen);border:1.5px solid #fff}
+input[type=range]{width:100%;margin:12px 0 4px;accent-color:var(--dunkel);height:30px}
+.navrow{display:flex;justify-content:space-between;gap:10px}
+.btn{font:inherit;font-weight:bold;font-size:16px;cursor:pointer;border:2px solid var(--ink);border-radius:12px;background:var(--ink);color:#fff;padding:10px 16px;min-height:48px}
+.btn.ghost{background:#fff;color:var(--ink)}.btn.go{background:var(--dunkel)}
+.btn:disabled{opacity:.35;cursor:default}
+.karte{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.karte h2{margin:0 0 4px;font-family:"Arial Black",Arial,sans-serif;font-size:20px;line-height:1.2}
+.karte .sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.antw{display:grid;gap:8px}
+.antw button{font:inherit;font-size:16px;text-align:left;cursor:pointer;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:10px 12px;min-height:50px}
+.antw button.r{background:#DDF2E4;border-color:#2E9E5B;font-weight:bold}
+.antw button.f{background:#FBDCD6;border-color:var(--rot)}
+.info{margin:10px 0 0;background:var(--creme);border:2px solid var(--ink);border-radius:12px;padding:10px 12px;font-size:15px}
+.brett{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.spur{border:2px dashed #9aa59f;border-radius:12px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:24px;color:#9aa59f;background:var(--bg);overflow:hidden;padding:0;cursor:default}
+.spur.da{border:2px solid var(--ink);cursor:pointer}
+.spur img{width:100%;height:100%;object-fit:cover;display:block}
+.zaehl{font-weight:bold;margin:8px 0 0;font-size:15px}
+dialog{border:2px solid var(--ink);border-radius:20px;padding:0;max-width:min(560px,94vw);width:100%;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(29,43,36,.55)}
+dialog img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-bottom:2px solid var(--ink)}
+dialog .in{padding:14px 18px 18px}
+dialog h3{margin:0;font-family:"Arial Black",Arial,sans-serif;font-size:24px}
+.rolle{display:inline-block;margin:6px 0 8px;font-size:13px;font-weight:bold;color:#fff;background:var(--dunkel);border-radius:999px;padding:2px 12px}
+.rolle.zk{background:#9a6b43}
+.fall{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:18px 20px;margin-top:18px}
+.fall h2{margin:0 0 6px;font-family:"Arial Black",Arial,sans-serif;font-size:24px}
+.aussage{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-bottom:1.5px solid #dbe3dd;padding:10px 0}
+.aussage:last-of-type{border-bottom:0}
+.tf{display:flex;gap:6px}
+.tf button{font:inherit;font-weight:bold;font-size:15px;cursor:pointer;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);padding:8px 12px;min-height:46px;min-width:86px}
+.tf button.sel{background:var(--ink);color:#fff}
+.aussage.r .tf button.sel{background:#2E9E5B;border-color:#2E9E5B}
+.aussage.f .tf button.sel{background:var(--rot);border-color:var(--rot)}
+.geloest{margin-top:14px;background:var(--mint);border:2px solid var(--ink);border-radius:16px;padding:14px 16px}
+.geloest b.gross{display:block;font-family:"Arial Black",Arial,sans-serif;font-size:22px;margin-bottom:4px}
+.weiter{display:inline-flex;align-items:center;margin-top:10px;text-decoration:none}
+.quellen{font-size:13px;color:var(--muted);margin-top:22px}.quellen a{color:inherit}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.stufen{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.brett{grid-template-columns:repeat(5,1fr);gap:5px}.aussage{grid-template-columns:1fr}.tf button{flex:1}}
+</style></head><body>
+<div class="wrap">
+<span class="chip">NuT · Forscherseite · Mikroorganismen</span>
+<h1>Laub-Zeitreise: Wer frisst das Laub?</h1>
+<p class="lead">Jeden Herbst fallen im Wald riesige Mengen Blätter. Trotzdem versinkt der Wald nicht darin. Reise drei Jahre in die Zukunft und finde heraus, was mit dem Laub passiert und wer dafür verantwortlich ist.</p>
+<div class="auftrag"><ol>
+<li><b>Reise durch die Zeit:</b> Tippe auf die Zeitstufen, wische über das Foto oder schiebe den Regler.</li>
+<li><b>Beobachte:</b> Beantworte zu jedem Foto die Frage rechts.</li>
+<li><b>Such mit der Lupe:</b> Tippe aufs Foto, wo du etwas entdeckst. Auf manchen Fotos sind Spuren versteckt. Sammle alle 5.</li>
+<li><b>Löse den Fall</b> ganz unten.</li></ol></div>
+<div class="grid">
+<div class="viewer">
+<div class="foto" id="foto" role="img" aria-label="Foto des Waldbodens, antippen zum Suchen"><div class="zeitlabel" id="zeitlabel"></div><div class="lupenhint" id="lupenhint" hidden>Hier ist eine Spur versteckt</div><div class="toast" id="toast" aria-live="polite"></div></div>
+<div class="zeit"><div class="stufen" role="group" aria-label="Zeitstufen"><button type="button" class="stufe" aria-pressed="false">Herbst</button><button type="button" class="stufe" aria-pressed="false">3 Monate</button><button type="button" class="stufe" aria-pressed="false">6 Monate</button><button type="button" class="stufe" aria-pressed="false">1 Jahr</button><button type="button" class="stufe" aria-pressed="false">2 Jahre</button><button type="button" class="stufe" aria-pressed="false">3 Jahre</button></div>
+<input type="range" id="slider" min="0" max="5" step="1" value="0" aria-label="Zeit">
+<div class="navrow"><button type="button" class="btn ghost" id="prev">Zurück in der Zeit</button><button type="button" class="btn go" id="next">Weiter in die Zukunft</button></div>
+<p class="sub" style="margin:10px 0 0;font-size:13px;color:#5b6c63">Jeden Herbst fällt neues Laub obendrauf. Hier verfolgst du nur die Blätter aus dem ersten Herbst.</p></div>
+</div>
+<div>
+<div class="karte"><p class="sub" id="fragezeit"></p><h2 id="frage"></h2><div class="antw" id="antw" style="margin-top:10px"></div><p class="info" id="info" hidden></p></div>
+<div class="karte"><h2>Spurenbrett</h2><p class="sub">Tippe auf eine gefundene Spur, um sie nochmal anzusehen.</p><div class="brett" id="brett"></div><p class="zaehl" id="zaehl"></p></div>
+</div>
+</div>
+<section class="fall"><h2>Den Fall lösen</h2><p class="sub" style="color:#5b6c63;margin:0 0 6px">Was hast du herausgefunden? Entscheide bei jeder Aussage.</p>
+<div class="aussage"><span>Laub verschwindet von allein, ohne dass jemand etwas tut.</span><div class="tf"><button type="button" data-v="1">stimmt</button><button type="button" data-v="0">stimmt nicht</button></div></div><div class="aussage"><span>Pilze und Bakterien zersetzen das Laub.</span><div class="tf"><button type="button" data-v="1">stimmt</button><button type="button" data-v="0">stimmt nicht</button></div></div><div class="aussage"><span>Asseln, Springschwänze und Regenwürmer zerkleinern das Laub und helfen so mit.</span><div class="tf"><button type="button" data-v="1">stimmt</button><button type="button" data-v="0">stimmt nicht</button></div></div><div class="aussage"><span>Buchenlaub ist nach einer Woche verschwunden.</span><div class="tf"><button type="button" data-v="1">stimmt</button><button type="button" data-v="0">stimmt nicht</button></div></div><div class="aussage"><span>Nach einigen Jahren ist aus dem Laub dunkle Erde voller Mineralstoffe geworden.</span><div class="tf"><button type="button" data-v="1">stimmt</button><button type="button" data-v="0">stimmt nicht</button></div></div><div class="aussage"><span>In dieser Erde können wieder neue Pflanzen wachsen.</span><div class="tf"><button type="button" data-v="1">stimmt</button><button type="button" data-v="0">stimmt nicht</button></div></div>
+<p style="margin:12px 0 0"><button type="button" class="btn go" id="pruefen">Prüfen</button> <span id="fallstatus" style="font-weight:bold;margin-left:8px"></span></p>
+<div class="geloest" id="geloest" hidden><b class="gross">Fall gelöst!</b>
+Laub verschwindet nicht von allein. Tiere wie Asseln und Regenwürmer zerkleinern es. Pilze und Bakterien zersetzen es zu Mineralstoffen. Daraus entsteht Humus, und darin wachsen neue Pflanzen.<br>
+<b>Und jetzt die große Frage:</b> Was wäre, wenn es ab morgen keine Pilze und Bakterien mehr gäbe?<br>
+<a class="btn weiter" href="wald-ohne-zersetzer.html">Zum Gedankenexperiment</a></div>
+</section>
+<p class="quellen">Fotos: mit KI erzeugt (gpt-image), echten Waldboden-Fotos nachempfunden. Zeiten gelten für Buchenlaub, Eschen- und Lindenlaub ist schneller zersetzt. Quellen: <a href="https://www.np-thayatal.at/de/pages/news-der-weg-der-gefallenen-blaetter-216.aspx" target="_blank" rel="noopener">Nationalpark Thayatal: Der Weg der gefallenen Blätter</a> · <a href="https://schubiz.marburg-biedenkopf.de/downloads-schubiz/publikationen/praxiskauz-boden.pdf" target="_blank" rel="noopener">Schubiz Marburg-Biedenkopf: Praxiskauz 2, Arbeitshilfen Boden</a> · <a href="https://www.principia-magazin.de/kolumnen/baeume/329-wie-laub-zersetzt-wird/" target="_blank" rel="noopener">Principia: Wie Laub zersetzt wird</a></p>
+</div>
+<dialog id="dlg" aria-labelledby="dtitel"><img id="dimg" src="" alt=""><div class="in"><h3 id="dtitel"></h3><span class="rolle" id="drolle"></span><p id="dtext" style="margin:0 0 14px"></p><button type="button" class="btn" id="dzu">Spur einsammeln</button></div></dialog>
+<script>
+(function(){
+var D={"stufen": [{"bild": "stufe0.jpg", "zeit": "Herbst", "titel": "Das Laub ist gerade gefallen", "frage": "Wie sehen die Blätter aus?", "antworten": ["Bunt, glatt und ganz", "Schon voller Löcher", "Schwarz und matschig"], "richtig": 0, "info": "Genau. Die Blätter sind frisch vom Baum gefallen. Merk dir, wie sie aussehen.", "spots": [], "leer": "Hier ist noch alles frisch. Reise weiter in die Zukunft."}, {"bild": "stufe1.jpg", "zeit": "3 Monate", "titel": "Winter", "frage": "Was hat sich verändert?", "antworten": ["Die Blätter sind grün geworden", "Die Blätter sind braun, weich und platt", "Es sind mehr Blätter geworden"], "richtig": 1, "info": "Richtig. Feuchtigkeit weicht die Blätter auf. Auf und in ihnen fangen winzige Pilze und Bakterien schon an zu arbeiten.", "spots": [], "leer": "Mit bloßem Auge siehst du hier noch keine Spur. Die Arbeiter sind noch zu klein. Reise weiter."}, {"bild": "stufe2.jpg", "zeit": "6 Monate", "titel": "Frühling", "frage": "Was fällt dir an den Blättern auf?", "antworten": ["Sie sind größer geworden", "Nichts, sie sind wie im Herbst", "Löcher, angefressene Ränder, weiße Fäden"], "richtig": 2, "info": "Stark beobachtet. Irgendwer frisst die Blätter. Such mit der Lupe: Wer war das?", "spots": [{"id": "pilz", "pts": [[61, 22, 9], [27, 54, 9], [52, 36, 7]]}, {"id": "springschwanz", "pts": [[59, 63, 9], [34, 39, 8], [83, 45, 8]]}], "leer": "Hier nicht. Schau dir die weißen Fäden und die Löcher in den Blättern genauer an."}, {"bild": "stufe3.jpg", "zeit": "1 Jahr", "titel": "Ein Jahr später", "frage": "Was ist von den Blättern übrig?", "antworten": ["Nur noch die Blattadern", "Nur noch der Stiel", "Die Blätter sind noch ganz"], "richtig": 0, "info": "Genau, das sind Skelettblätter. Das weiche Blattgewebe ist gefressen, die harten Adern bleiben am längsten übrig.", "spots": [{"id": "assel", "pts": [[48, 48, 8]]}], "leer": "Hier nicht. In der Mitte des Bildes sitzt ein kleines graues Tier. Findest du es?"}, {"bild": "stufe4.jpg", "zeit": "2 Jahre", "titel": "Zwei Jahre später", "frage": "Wo sind die Blattreste hin?", "antworten": ["Der Wind hat sie weggeweht", "Sie sind zu Krümeln geworden und in den Boden gekommen", "Sie sind verdunstet"], "richtig": 1, "info": "Richtig. Die Reste werden zu Krümeln und landen im Boden. Wer zieht sie hinein? Such mit der Lupe.", "spots": [{"id": "wurm", "pts": [[70, 35, 8]]}], "leer": "Hier nicht. Rechts oben bewegt sich etwas Rosafarbenes."}, {"bild": "stufe5.jpg", "zeit": "3 Jahre", "titel": "Drei Jahre später", "frage": "Was ist aus dem Laub geworden?", "antworten": ["Sand", "Dunkle Erde, in der neue Pflanzen wachsen", "Steine"], "richtig": 1, "info": "Genau. Aus dem Laub ist Humus geworden: dunkle, lockere Erde voller Mineralstoffe. Darin keimen neue Buchen.", "spots": [{"id": "bakterien", "pts": [[50, 50, 60]]}], "leer": ""}], "funde": {"pilz": {"titel": "Pilzfäden", "rolle": "Zersetzer", "bild": "lupe-pilz.jpg", "text": "Die weißen Fäden sind das Pilzgeflecht (Myzel). Pilze wachsen durch das Blatt und lösen es von innen auf. Was übrig bleibt, wird zu Mineralstoffen."}, "springschwanz": {"titel": "Springschwänze und Milben", "rolle": "Zerkleinerer", "bild": "lupe-springschwanz.jpg", "text": "Winzige Tiere, kaum 2 mm groß. Sie knabbern Löcher in die aufgeweichten Blätter und fressen den Bakterienbelag. So wird das Laub kleiner und die Zersetzer kommen besser ran."}, "assel": {"titel": "Assel", "rolle": "Zerkleinerer", "bild": "lupe-assel.jpg", "text": "Asseln fressen das weiche Blattgewebe zwischen den Adern. Übrig bleiben Skelettblätter. Ihr Kot ist wieder Futter für Pilze und Bakterien."}, "wurm": {"titel": "Regenwurm", "rolle": "Zerkleinerer und Mischer", "bild": "lupe-wurm.jpg", "text": "Regenwürmer ziehen Blattreste in ihre Gänge, fressen sie und mischen sie mit Erde. Ihre Kotkrümel sind fruchtbarer Boden."}, "bakterien": {"titel": "Bakterien", "rolle": "Zersetzer", "bild": "lupe-bakterien.jpg", "text": "Ein Blick durchs Mikroskop: In einem Krümel Walderde leben unzählige Bakterien. Zusammen mit den Pilzen machen sie aus den letzten Resten Mineralstoffe, die die Pflanzen brauchen."}}, "reihenfolge": ["pilz", "springschwanz", "assel", "wurm", "bakterien"], "aussagen": [false, true, true, false, true, true]},K='mikro-laub-';
+function get(k,d){try{var v=localStorage.getItem(K+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function put(k,v){try{localStorage.setItem(K+k,JSON.stringify(v));}catch(e){}}
+var $=function(id){return document.getElementById(id);};
+var foto=$('foto'),imgs=[],cur=0,funde=get('funde',[]),antw=get('antw',{}),miss=0,toastT=null;
+D.stufen.forEach(function(s,i){var im=new Image();im.src='forscher/'+s.bild;im.alt='Waldboden: '+s.zeit;if(i>1)im.loading='lazy';foto.insertBefore(im,$('zeitlabel'));imgs.push(im);});
+var tabs=[].slice.call(document.querySelectorAll('.stufe')),slider=$('slider');
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on');},3200);}
+function zeige(i){
+ cur=Math.max(0,Math.min(D.stufen.length-1,i));miss=0;
+ imgs.forEach(function(im,j){im.classList.toggle('on',j===cur);});
+ tabs.forEach(function(t,j){t.classList.toggle('on',j===cur);t.setAttribute('aria-pressed',j===cur);});
+ slider.value=cur;var s=D.stufen[cur];
+ $('zeitlabel').innerHTML=s.zeit+'<small>'+s.titel+'</small>';
+ $('prev').disabled=cur===0;$('next').disabled=cur===D.stufen.length-1;
+ [].slice.call(foto.querySelectorAll('.puls')).forEach(function(p){p.remove();});
+ var offen=s.spots.filter(function(sp){return funde.indexOf(sp.id)<0;}).length;
+ $('lupenhint').hidden=!offen;
+ $('frage').textContent=s.frage;$('fragezeit').textContent=s.zeit+': '+s.titel;
+ var box=$('antw');box.innerHTML='';
+ s.antworten.forEach(function(a,j){var b=document.createElement('button');b.type='button';b.textContent=a;
+  if(antw[cur]!==undefined){if(j===s.richtig)b.classList.add('r');}
+  b.addEventListener('click',function(){if(j===s.richtig){[].slice.call(box.children).forEach(function(x){x.classList.remove('f');});b.classList.add('r');antw[cur]=true;put('antw',antw);$('info').hidden=false;$('info').textContent=s.info;markiere();}else{b.classList.add('f');}});
+  box.appendChild(b);});
+ $('info').hidden=antw[cur]===undefined;$('info').textContent=s.info;
+}
+function markiere(){tabs.forEach(function(t,j){t.classList.toggle('ok',!!antw[j]);});}
+function brett(){
+ var b=$('brett');b.innerHTML='';
+ D.reihenfolge.forEach(function(id){var f=D.funde[id],da=funde.indexOf(id)>=0,el=document.createElement('button');el.type='button';el.className='spur'+(da?' da':'');
+  el.setAttribute('aria-label',da?f.titel:'Spur noch nicht gefunden');
+  if(da){var im=document.createElement('img');im.src='forscher/'+f.bild;im.alt=f.titel;el.appendChild(im);el.addEventListener('click',function(){karte(id);});}else{el.textContent='?';el.disabled=true;}
+  b.appendChild(el);});
+ $('zaehl').textContent=funde.length+' von '+D.reihenfolge.length+' Spuren gefunden'+(funde.length===D.reihenfolge.length?'. Alle da! Jetzt den Fall lösen.':'');
+}
+function karte(id){var f=D.funde[id];$('dimg').src='forscher/'+f.bild;$('dimg').alt=f.titel;$('dtitel').textContent=f.titel;
+ var r=$('drolle');r.textContent=f.rolle;r.className='rolle'+(f.rolle.indexOf('Zersetzer')<0?' zk':'');$('dtext').textContent=f.text;
+ var d=$('dlg');if(d.showModal)d.showModal();else d.setAttribute('open','');}
+$('dzu').addEventListener('click',function(){var d=$('dlg');if(d.close)d.close();else d.removeAttribute('open');});
+foto.addEventListener('click',function(e){
+ var r=foto.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100,s=D.stufen[cur],hit=null;
+ s.spots.forEach(function(sp){sp.pts.forEach(function(p){var dx=(x-p[0])*1.5,dy=(y-p[1]);if(Math.sqrt(dx*dx+dy*dy)<p[2]*1.5&&!hit)hit=sp;});});
+ var ring=document.createElement('div');ring.className='ring'+(hit?'':' miss');ring.style.left=x+'%';ring.style.top=y+'%';foto.appendChild(ring);setTimeout(function(){ring.remove();},700);
+ if(hit){if(funde.indexOf(hit.id)<0){funde.push(hit.id);put('funde',funde);brett();}miss=0;karte(hit.id);
+  $('lupenhint').hidden=!s.spots.some(function(sp){return funde.indexOf(sp.id)<0;});return;}
+ if(!s.spots.length||s.spots.every(function(sp){return funde.indexOf(sp.id)>=0;})){toast(s.spots.length?'Hier hast du schon alles gefunden. Reise weiter.':s.leer);return;}
+ miss++;toast(s.leer);
+ if(miss>=3){s.spots.forEach(function(sp){if(funde.indexOf(sp.id)<0){var p=sp.pts[0],pl=document.createElement('div');pl.className='puls';pl.style.left=p[0]+'%';pl.style.top=p[1]+'%';foto.appendChild(pl);}});}
+});
+tabs.forEach(function(t,i){t.addEventListener('click',function(){zeige(i);});});
+slider.addEventListener('input',function(){zeige(+slider.value);});
+$('prev').addEventListener('click',function(){zeige(cur-1);});
+$('next').addEventListener('click',function(){zeige(cur+1);});
+document.addEventListener('keydown',function(e){if(document.querySelector('dialog[open]'))return;if(e.key==='ArrowRight')zeige(cur+1);if(e.key==='ArrowLeft')zeige(cur-1);});
+var sx=null;foto.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+foto.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>70){e.preventDefault();zeige(cur+(d<0?1:-1));}});
+// Fall lösen
+var wahl=get('wahl',{});
+[].slice.call(document.querySelectorAll('.aussage')).forEach(function(row,i){
+ [].slice.call(row.querySelectorAll('.tf button')).forEach(function(b){
+  if(wahl[i]===b.dataset.v)b.classList.add('sel');
+  b.addEventListener('click',function(){[].slice.call(row.querySelectorAll('.tf button')).forEach(function(x){x.classList.remove('sel');});b.classList.add('sel');row.classList.remove('r','f');wahl[i]=b.dataset.v;put('wahl',wahl);});});});
+$('pruefen').addEventListener('click',function(){
+ var rows=[].slice.call(document.querySelectorAll('.aussage')),ok=0,leer=0;
+ rows.forEach(function(row,i){var w=wahl[i];row.classList.remove('r','f');if(w===undefined){leer++;return;}var r=(w==='1')===D.aussagen[i];row.classList.add(r?'r':'f');if(r)ok++;});
+ if(leer){$('fallstatus').textContent='Noch '+leer+' Aussage'+(leer>1?'n':'')+' ohne Antwort.';$('geloest').hidden=true;return;}
+ $('fallstatus').textContent=ok+' von '+rows.length+' richtig.'+(ok<rows.length?' Rot nochmal prüfen. Die Spurenkarten helfen.':'');
+ $('geloest').hidden=ok<rows.length;if(ok===rows.length)$('geloest').scrollIntoView({behavior:'smooth',block:'center'});
+});
+brett();markiere();zeige(0);
+})();
+</script>
+</body></html>
