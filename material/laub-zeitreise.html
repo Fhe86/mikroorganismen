@@ -72,7 +72,43 @@ dialog h3{margin:0;font-family:"Arial Black",Arial,sans-serif;font-size:24px}
 .quellen{font-size:13px;color:var(--muted);margin-top:22px}.quellen a{color:inherit}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.stufen{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:520px){.brett{grid-template-columns:repeat(5,1fr);gap:5px}.aussage{grid-template-columns:1fr}.tf button{flex:1}}
-</style></head><body>
+
+.on-btn{font:inherit;font-weight:bold;font-size:16px;cursor:pointer;color:#fff;background:#7719aa;border:2px solid #fff;border-radius:12px;padding:10px 16px;min-height:48px;display:inline-flex;align-items:center;gap:8px}
+.on-btn svg{width:22px;height:22px;flex:none}
+.on-btn.dunkel{border-color:#1d2b24}
+dialog.on-dlg{border:2px solid #1d2b24;border-radius:20px;padding:0;max-width:min(520px,94vw);width:100%;background:#fff;color:#1d2b24;font-family:Verdana,Arial,sans-serif}
+dialog.on-dlg::backdrop{background:rgba(29,43,36,.55)}
+.on-kopf{background:#7719aa;color:#fff;padding:14px 18px;font-family:"Arial Black",Arial,sans-serif;font-size:20px;display:flex;gap:10px;align-items:center}
+.on-kopf svg{width:30px;height:30px}
+.on-in{padding:14px 18px 18px;font-size:16px;line-height:1.5}
+.on-in ol{margin:6px 0 12px;padding-left:22px}.on-in li{margin:4px 0}
+.on-wichtig{background:#f3e8fb;border:2px solid #7719aa;border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:16px}
+.on-wichtig b{color:#5a0f86}
+.on-reihe{display:flex;gap:10px;flex-wrap:wrap}
+.on-reihe button{font:inherit;font-weight:bold;font-size:16px;cursor:pointer;border:2px solid #1d2b24;border-radius:12px;padding:10px 16px;min-height:50px;background:#fff;color:#1d2b24}
+.on-reihe button.go{background:#7719aa;border-color:#7719aa;color:#fff;flex:1}
+.on-warte{display:flex;gap:12px;align-items:center;font-weight:bold}
+.on-spin{width:26px;height:26px;border:4px solid #e3d2ef;border-top-color:#7719aa;border-radius:50%;animation:onspin .8s linear infinite}
+@keyframes onspin{to{transform:rotate(360deg)}}
+@media print{.on-btn,dialog.on-dlg{display:none!important}}
+
+#protokoll{position:fixed;left:-12000px;top:0;width:794px;background:#fff;color:#1d2b24;padding:34px 38px;font-family:Verdana,Arial,sans-serif;font-size:14px;line-height:1.45}
+#protokoll .pk-kopf{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:3px solid #1d2b24;padding-bottom:8px;margin-bottom:14px}
+#protokoll small{display:block;text-transform:uppercase;letter-spacing:.08em;font-weight:bold;font-size:11px;color:#2f8a4a}
+#protokoll h1{font-family:"Arial Black",Arial,sans-serif;font-size:26px;line-height:1.1;margin:4px 0 0}
+#protokoll .pk-name span{display:inline-block;width:190px;border-bottom:1.5px solid #1d2b24}
+#protokoll h2{font-family:"Arial Black",Arial,sans-serif;font-size:17px;margin:16px 0 8px;color:#2f8a4a}
+#protokoll table{border-collapse:collapse;width:100%}
+#protokoll td{border:1.5px solid #1d2b24;padding:6px 9px;vertical-align:top}
+#protokoll td.pk-t{width:150px;background:#DDF2E4}
+#protokoll .pk-spuren{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#protokoll .pk-spur{border:1.5px solid #1d2b24;border-radius:10px;padding:8px;display:grid;grid-template-columns:90px 1fr;column-gap:10px;row-gap:2px;font-size:12.5px}
+#protokoll .pk-spur img,#protokoll .pk-fr{grid-row:span 3;width:90px;height:90px;object-fit:cover;border-radius:8px}
+#protokoll .pk-fr{background:#eef3ec;display:flex;align-items:center;justify-content:center;font-size:30px;color:#9aa59f}
+#protokoll .pk-spur em{font-style:normal;font-weight:bold;color:#2f8a4a}
+#protokoll .pk-spur.leer{color:#9aa59f}
+#protokoll .pk-erg{border:2px solid #1d2b24;border-radius:10px;background:#FCEFD0;padding:10px 12px;margin:0}
+</style><script src="lib/onenote.js"></script></head><body>
 <div class="wrap">
 <span class="chip">NuT · Forscherseite · Mikroorganismen</span>
 <h1>Laub-Zeitreise: Wer frisst das Laub?</h1>
@@ -92,7 +128,7 @@ dialog h3{margin:0;font-family:"Arial Black",Arial,sans-serif;font-size:24px}
 </div>
 <div>
 <div class="karte"><p class="sub" id="fragezeit"></p><h2 id="frage"></h2><div class="antw" id="antw" style="margin-top:10px"></div><p class="info" id="info" hidden></p></div>
-<div class="karte"><h2>Spurenbrett</h2><p class="sub">Tippe auf eine gefundene Spur, um sie nochmal anzusehen.</p><div class="brett" id="brett"></div><p class="zaehl" id="zaehl"></p></div>
+<div class="karte"><h2>Spurenbrett</h2><p class="sub">Tippe auf eine gefundene Spur, um sie nochmal anzusehen.</p><div class="brett" id="brett"></div><p class="zaehl" id="zaehl"></p><button type="button" class="on-btn dunkel" data-protokoll style="margin-top:10px"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="20" height="24" rx="3" fill="#fff"/><path d="M7 22V10h2.4l4.6 7.6V10H16v12h-2.3L9 14.3V22z" fill="#7719aa"/><rect x="20" y="7" width="10" height="18" rx="2" fill="#fff" opacity=".7"/></svg>Forscherprotokoll in OneNote</button></div>
 </div>
 </div>
 <section class="fall"><h2>Den Fall lösen</h2><p class="sub" style="color:#5b6c63;margin:0 0 6px">Was hast du herausgefunden? Entscheide bei jeder Aussage.</p>
@@ -100,12 +136,28 @@ dialog h3{margin:0;font-family:"Arial Black",Arial,sans-serif;font-size:24px}
 <p style="margin:12px 0 0"><button type="button" class="btn go" id="pruefen">Prüfen</button> <span id="fallstatus" style="font-weight:bold;margin-left:8px"></span></p>
 <div class="geloest" id="geloest" hidden><b class="gross">Fall gelöst!</b>
 Laub verschwindet nicht von allein. Tiere wie Asseln und Regenwürmer zerkleinern es. Pilze und Bakterien zersetzen es zu Mineralstoffen. Daraus entsteht Humus, und darin wachsen neue Pflanzen.<br>
-<b>Und jetzt die große Frage:</b> Was wäre, wenn es ab morgen keine Pilze und Bakterien mehr gäbe?<br>
-<a class="btn weiter" href="wald-ohne-zersetzer.html">Zum Gedankenexperiment</a></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" class="on-btn dunkel" data-protokoll><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="20" height="24" rx="3" fill="#fff"/><path d="M7 22V10h2.4l4.6 7.6V10H16v12h-2.3L9 14.3V22z" fill="#7719aa"/><rect x="20" y="7" width="10" height="18" rx="2" fill="#fff" opacity=".7"/></svg>Forscherprotokoll in OneNote</button><a class="btn" href="arbeitsblatt.html" style="text-decoration:none;display:inline-flex;align-items:center">Weiter zum Arbeitsblatt</a></div></div>
 </section>
 <p class="quellen">Fotos: mit KI erzeugt (gpt-image), echten Waldboden-Fotos nachempfunden. Zeiten gelten für Buchenlaub, Eschen- und Lindenlaub ist schneller zersetzt. Quellen: <a href="https://www.np-thayatal.at/de/pages/news-der-weg-der-gefallenen-blaetter-216.aspx" target="_blank" rel="noopener">Nationalpark Thayatal: Der Weg der gefallenen Blätter</a> · <a href="https://schubiz.marburg-biedenkopf.de/downloads-schubiz/publikationen/praxiskauz-boden.pdf" target="_blank" rel="noopener">Schubiz Marburg-Biedenkopf: Praxiskauz 2, Arbeitshilfen Boden</a> · <a href="https://www.principia-magazin.de/kolumnen/baeume/329-wie-laub-zersetzt-wird/" target="_blank" rel="noopener">Principia: Wie Laub zersetzt wird</a></p>
 </div>
 <dialog id="dlg" aria-labelledby="dtitel"><img id="dimg" src="" alt=""><div class="in"><h3 id="dtitel"></h3><span class="rolle" id="drolle"></span><p id="dtext" style="margin:0 0 14px"></p><button type="button" class="btn" id="dzu">Spur einsammeln</button></div></dialog>
+<div id="protokoll" aria-hidden="true"></div>
+<dialog class="on-dlg" id="onDlg" aria-labelledby="onTitel">
+<div class="on-kopf"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="20" height="24" rx="3" fill="#fff"/><path d="M7 22V10h2.4l4.6 7.6V10H16v12h-2.3L9 14.3V22z" fill="#7719aa"/><rect x="20" y="7" width="10" height="18" rx="2" fill="#fff" opacity=".7"/></svg><span id="onTitel">In OneNote einfügen</span></div>
+<div class="on-in">
+<div id="onWarte" class="on-warte"><div class="on-spin"></div>PDF wird erstellt …</div>
+<div id="onFertig" hidden>
+<ol>
+<li>Tippe auf <b>An OneNote senden</b>.</li>
+<li>Wähle im Teilen-Menü <b>OneNote</b>. Siehst du es nicht, wische die App-Reihe nach links und tippe auf <b>Mehr</b>.</li>
+<li>Wähle dein <b>Merkheft</b> und den richtigen <b>Abschnitt</b>.</li>
+</ol>
+<div class="on-wichtig"><b>Wichtig:</b> Fragt OneNote, wie die Datei eingefügt werden soll, wähle <b>„Ausdruck einfügen“</b>, nicht „Anlage“. Nur dann siehst du das Blatt direkt auf deiner Seite und kannst darauf schreiben.</div>
+<div class="on-reihe"><button type="button" class="go" id="onSenden">An OneNote senden</button><button type="button" id="onZu">Schließen</button></div>
+<p style="font-size:13px;color:#5b6c63;margin:12px 0 0">Klappt das Senden nicht? <button type="button" id="onLaden" style="font:inherit;font-size:13px;font-weight:bold;background:none;border:0;padding:0;color:#5a0f86;text-decoration:underline;cursor:pointer">PDF speichern</button>, dann in OneNote auf <b>Einfügen</b>, <b>Datei</b> und <b>Ausdruck einfügen</b>.</p>
+</div>
+<div id="onFehler" hidden><p style="margin:0 0 12px">Das PDF konnte nicht erstellt werden. Nimm stattdessen <b>Als PDF sichern</b> oben auf der Seite und füge es in OneNote mit <b>Einfügen</b>, <b>Datei</b>, <b>Ausdruck einfügen</b> ein.</p><div class="on-reihe"><button type="button" id="onZu2">Schließen</button></div></div>
+</div></dialog>
 <script>
 (function(){
 var D={"stufen": [{"bild": "stufe0.jpg", "zeit": "Herbst", "titel": "Das Laub ist gerade gefallen", "frage": "Wie sehen die Blätter aus?", "antworten": ["Bunt, glatt und ganz", "Schon voller Löcher", "Schwarz und matschig"], "richtig": 0, "info": "Genau. Die Blätter sind frisch vom Baum gefallen. Merk dir, wie sie aussehen.", "spots": [], "leer": "Hier ist noch alles frisch. Reise weiter in die Zukunft."}, {"bild": "stufe1.jpg", "zeit": "3 Monate", "titel": "Winter", "frage": "Was hat sich verändert?", "antworten": ["Die Blätter sind grün geworden", "Die Blätter sind braun, weich und platt", "Es sind mehr Blätter geworden"], "richtig": 1, "info": "Richtig. Feuchtigkeit weicht die Blätter auf. Auf und in ihnen fangen winzige Pilze und Bakterien schon an zu arbeiten.", "spots": [], "leer": "Mit bloßem Auge siehst du hier noch keine Spur. Die Arbeiter sind noch zu klein. Reise weiter."}, {"bild": "stufe2.jpg", "zeit": "6 Monate", "titel": "Frühling", "frage": "Was fällt dir an den Blättern auf?", "antworten": ["Sie sind größer geworden", "Nichts, sie sind wie im Herbst", "Löcher, angefressene Ränder, weiße Fäden"], "richtig": 2, "info": "Stark beobachtet. Irgendwer frisst die Blätter. Such mit der Lupe: Wer war das?", "spots": [{"id": "pilz", "pts": [[61, 22, 9], [27, 54, 9], [52, 36, 7]]}, {"id": "springschwanz", "pts": [[59, 63, 9], [34, 39, 8], [83, 45, 8]]}], "leer": "Hier nicht. Schau dir die weißen Fäden und die Löcher in den Blättern genauer an."}, {"bild": "stufe3.jpg", "zeit": "1 Jahr", "titel": "Ein Jahr später", "frage": "Was ist von den Blättern übrig?", "antworten": ["Nur noch die Blattadern", "Nur noch der Stiel", "Die Blätter sind noch ganz"], "richtig": 0, "info": "Genau, das sind Skelettblätter. Das weiche Blattgewebe ist gefressen, die harten Adern bleiben am längsten übrig.", "spots": [{"id": "assel", "pts": [[48, 48, 8]]}], "leer": "Hier nicht. In der Mitte des Bildes sitzt ein kleines graues Tier. Findest du es?"}, {"bild": "stufe4.jpg", "zeit": "2 Jahre", "titel": "Zwei Jahre später", "frage": "Wo sind die Blattreste hin?", "antworten": ["Der Wind hat sie weggeweht", "Sie sind zu Krümeln geworden und in den Boden gekommen", "Sie sind verdunstet"], "richtig": 1, "info": "Richtig. Die Reste werden zu Krümeln und landen im Boden. Wer zieht sie hinein? Such mit der Lupe.", "spots": [{"id": "wurm", "pts": [[70, 35, 8]]}], "leer": "Hier nicht. Rechts oben bewegt sich etwas Rosafarbenes."}, {"bild": "stufe5.jpg", "zeit": "3 Jahre", "titel": "Drei Jahre später", "frage": "Was ist aus dem Laub geworden?", "antworten": ["Sand", "Dunkle Erde, in der neue Pflanzen wachsen", "Steine"], "richtig": 1, "info": "Genau. Aus dem Laub ist Humus geworden: dunkle, lockere Erde voller Mineralstoffe. Darin keimen neue Buchen.", "spots": [{"id": "bakterien", "pts": [[50, 50, 60]]}], "leer": ""}], "funde": {"pilz": {"titel": "Pilzfäden", "rolle": "Zersetzer", "bild": "lupe-pilz.jpg", "text": "Die weißen Fäden sind das Pilzgeflecht (Myzel). Pilze wachsen durch das Blatt und lösen es von innen auf. Was übrig bleibt, wird zu Mineralstoffen."}, "springschwanz": {"titel": "Springschwänze und Milben", "rolle": "Zerkleinerer", "bild": "lupe-springschwanz.jpg", "text": "Winzige Tiere, kaum 2 mm groß. Sie knabbern Löcher in die aufgeweichten Blätter und fressen den Bakterienbelag. So wird das Laub kleiner und die Zersetzer kommen besser ran."}, "assel": {"titel": "Assel", "rolle": "Zerkleinerer", "bild": "lupe-assel.jpg", "text": "Asseln fressen das weiche Blattgewebe zwischen den Adern. Übrig bleiben Skelettblätter. Ihr Kot ist wieder Futter für Pilze und Bakterien."}, "wurm": {"titel": "Regenwurm", "rolle": "Zerkleinerer und Mischer", "bild": "lupe-wurm.jpg", "text": "Regenwürmer ziehen Blattreste in ihre Gänge, fressen sie und mischen sie mit Erde. Ihre Kotkrümel sind fruchtbarer Boden."}, "bakterien": {"titel": "Bakterien", "rolle": "Zersetzer", "bild": "lupe-bakterien.jpg", "text": "Ein Blick durchs Mikroskop: In einem Krümel Walderde leben unzählige Bakterien. Zusammen mit den Pilzen machen sie aus den letzten Resten Mineralstoffe, die die Pflanzen brauchen."}}, "reihenfolge": ["pilz", "springschwanz", "assel", "wurm", "bakterien"], "aussagen": [false, true, true, false, true, true]},K='mikro-laub-';
@@ -177,6 +229,19 @@ $('pruefen').addEventListener('click',function(){
  $('fallstatus').textContent=ok+' von '+rows.length+' richtig.'+(ok<rows.length?' Rot nochmal prüfen. Die Spurenkarten helfen.':'');
  $('geloest').hidden=ok<rows.length;if(ok===rows.length)$('geloest').scrollIntoView({behavior:'smooth',block:'center'});
 });
+function protokoll(){
+ var p=$('protokoll'),h='<div class="pk-kopf"><div><small>NuT · Mikroorganismen · Forscherprotokoll</small><h1>Laub-Zeitreise: Wer frisst das Laub?</h1></div><div class="pk-name">Name: <span></span></div></div>';
+ h+='<h2>Meine Beobachtungen</h2><table>';
+ D.stufen.forEach(function(s,i){h+='<tr><td class="pk-t"><b>'+s.zeit+'</b><br>'+s.titel+'</td><td>'+s.frage+'<br><b>'+(antw[i]?s.antworten[s.richtig]:'noch nicht beantwortet')+'</b></td></tr>';});
+ h+='</table><h2>Gefundene Spuren ('+funde.length+' von '+D.reihenfolge.length+')</h2><div class="pk-spuren">';
+ D.reihenfolge.forEach(function(id){var f=D.funde[id];if(funde.indexOf(id)<0){h+='<div class="pk-spur leer"><div class="pk-fr">?</div><b>noch nicht gefunden</b></div>';return;}
+  h+='<div class="pk-spur"><img src="forscher/'+f.bild+'" alt=""><b>'+f.titel+'</b><em>'+f.rolle+'</em><span>'+f.text+'</span></div>';});
+ h+='</div>';
+ var fertig=!$('geloest').hidden;
+ h+='<h2>Ergebnis</h2><p class="pk-erg">'+(fertig?'Fall gelöst: Laub verschwindet nicht von allein. Tiere wie Asseln und Regenwürmer zerkleinern es. Pilze und Bakterien zersetzen es zu Mineralstoffen. Daraus entsteht Humus, und darin wachsen neue Pflanzen.':'Der Fall ist noch nicht gelöst.')+'</p>';
+ p.innerHTML=h;return p;}
+[].slice.call(document.querySelectorAll('[data-protokoll]')).forEach(function(b){b.addEventListener('click',function(){var el=protokoll();
+ var bilder=[].slice.call(el.querySelectorAll('img'));Promise.all(bilder.map(function(im){return im.complete?1:new Promise(function(r){im.onload=im.onerror=r;});})).then(function(){inOneNote(el,'Forscherprotokoll Laub-Zeitreise');});});});
 brett();markiere();zeige(0);
 })();
 </script>
