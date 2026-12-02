@@ -1,0 +1,19 @@
+{
+ "name": "Fahndung nach dem Unsichtbaren",
+ "short_name": "Mikroben",
+ "display": "browser",
+ "background_color": "#F3F7F1",
+ "theme_color": "#58b36f",
+ "icons": [
+  {
+   "src": "apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
